@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  title: Student API
+  version: 1.0.0
+  description: API to manage student records (fetch and add students)
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+
+paths:
+  /students:
+    get:
+      summary: Get all students
+      description: Returns a list of all students currently stored in memory.
+      responses:
+        '200':
+          description: Successful response with list of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    name:
+                      type: string
+                      example: John
+                    age:
+                      type: integer
+                      example: 16
+
+    post:
+      summary: Add a new student
+      description: Adds a new student record to the in-memory list.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - name
+                - age
+              properties:
+                id:
+                  type: integer
+                  example: 4
+                name:
+                  type: string
+                  example: Sarah
+                age:
+                  type: integer
+                  example: 18
+      responses:
+        '201':
+          description: Student added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Student added successfully!
+                  student:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 4
+                      name:
+                        type: string
+                        example: Sarah
+                      age:
+                        type: integer
+                        example: 18
+        '400':
+          description: Bad Request (missing or invalid fields)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: All fields (id, name, age) are required.
